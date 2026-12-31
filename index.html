@@ -31,6 +31,11 @@ html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: non
   <p id="note">게임을 불러오고 있어요 (약 18MB)</p>
   <button id="again" hidden>다시 불러오기</button>
 </div>
+<script>
+// Unity 6.7은 브라우저에 JSPI가 있으면 화면을 터치할 때 오류로 멈춥니다. 숨기면 Unity가 JSPI 없는 브라우저용 방식으로 돕니다
+delete WebAssembly.promising;
+delete WebAssembly.Suspending;
+</script>
 <script src="Build/loader.js?v=C5400C2A7C99FEE2"></script>
 <script>
 {
